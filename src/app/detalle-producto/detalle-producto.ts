@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-detalle-producto',
-  styleUrl: './detalle-producto.css',
+  imports: [],
   templateUrl: './detalle-producto.html',
+  styleUrl: './detalle-producto.css',
 })
-export class DetalleProducto {}
+export class DetalleProducto {
+  private route = inject(ActivatedRoute);
+  id = this.route.snapshot.paramMap.get('id');
+}

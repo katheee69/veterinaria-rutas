@@ -1,1 +1,9 @@
-<p>productos works!</p>
+<h2>Productos</h2>
+
+<ul>
+  @for (producto of productos; track producto.id) {
+    <li>
+      <a [routerLink]="['/productos', producto.id]">{{ producto.nombre }}</a>
+    </li>
+  }
+</ul>
