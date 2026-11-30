@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-detalle-producto',
@@ -9,5 +9,11 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class DetalleProducto {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
   id = this.route.snapshot.paramMap.get('id');
+
+  volver() {
+    this.router.navigate(['/productos']);
+  }
 }
