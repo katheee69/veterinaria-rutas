@@ -1,8 +1,11 @@
+<!-- Título de la pantalla -->
 <h2>Productos</h2>
 
 <ul>
+  <!-- Recorre el arreglo productos del .ts, track usa el id para identificar cada uno -->
   @for (producto of productos; track producto.id) {
     <li>
+      <!-- Enlace al detalle, arma la ruta con el id (ej: /productos/2) y muestra el nombre -->
       <a [routerLink]="['/productos', producto.id]">{{ producto.nombre }}</a>
     </li>
   }
